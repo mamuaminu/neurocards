@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NeuroCards — Products & Pricing</title>
+  <meta name="description" content="NFC business cards, loyalty tags and secure badges. Built and encoded in Nigeria."/>
+  <style>
+    :root {
+      --bg: #071124; --card: #0b1a2b; --accent: #14e1d8; --accent2: #3ad3ff;
+      --muted: #9fb0c2; --glass: rgba(255,255,255,0.04); --border: rgba(255,255,255,0.06);
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; font-family: Inter, ui-sans-serif, system-ui, Segoe UI, Roboto, Helvetica, Arial;
+      color: #e8f0f6; background: linear-gradient(180deg, var(--bg), #02060a);
+      -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent); text-decoration: none; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 28px; }
+
+    /* Header */
+    header { display: flex; align-items: center; justify-content: space-between; padding: 0 28px; height: 72px;
+      background: rgba(7,17,36,0.8); backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .logo-wrap { width: 48px; height: 48px; border-radius: 10px; overflow: hidden; background: #051422;
+      display: flex; align-items: center; justify-content: center; }
+    .logo-wrap img { max-width: 44px; max-height: 44px; display: block; }
+    .brand-name { font-weight: 700; font-size: 18px; color: #fff; }
+    .brand-tag { font-size: 12px; color: var(--muted); }
+    nav { display: flex; gap: 6px; }
+    nav a { padding: 8px 14px; border-radius: 8px; font-weight: 600; color: var(--muted); font-size: 14px; }
+    nav a:hover { background: var(--glass); color: #fff; }
+    nav a.active { background: rgba(20,225,216,0.1); color: var(--accent); }
+    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 8px;
+      font-weight: 700; font-size: 14px; cursor: pointer; border: none; transition: all 0.2s; }
+    .btn-primary { background: var(--accent); color: #02121a; }
+    .btn-primary:hover { background: #1af0ea; transform: translateY(-1px); }
+    .btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--muted); }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Hero */
+    .page-hero { padding: 60px 28px 40px; text-align: center; }
+    .page-hero h1 { font-size: 36px; font-weight: 900; letter-spacing: -0.03em; margin-bottom: 12px; color: #fff; }
+    .page-hero p { font-size: 16px; color: var(--muted); max-width: 560px; margin: 0 auto; line-height: 1.7; }
+
+    /* Chips badge */
+    .chip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 0 28px 48px; }
+    .chip-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 24px; position: relative; overflow: hidden; transition: all 0.25s; }
+    .chip-card:hover { border-color: rgba(20,225,216,0.35); transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(7,17,36,0.5); }
+    .chip-card.featured { border-color: var(--accent); box-shadow: 0 0 30px rgba(20,225,216,0.12); }
+    .chip-card.featured::before { content: 'POPULAR'; position: absolute; top: 14px; right: 14px;
+      font-size: 10px; font-weight: 800; letter-spacing: 0.1em; background: rgba(20,225,216,0.15);
+      color: var(--accent); padding: 3px 8px; border-radius: 6px; }
+    .chip-icon { font-size: 2rem; margin-bottom: 14px; }
+    .chip-name { font-size: 18px; font-weight: 800; color: #fff; margin-bottom: 4px; }
+    .chip-model { font-size: 12px; color: var(--muted); font-family: 'Courier New', monospace; margin-bottom: 14px; }
+    .chip-desc { color: var(--muted); font-size: 14px; line-height: 1.6; margin-bottom: 18px; }
+    .chip-specs { display: flex; flex-direction: column; gap: 6px; margin-bottom: 20px; }
+    .spec { display: flex; justify-content: space-between; font-size: 13px; }
+    .spec-label { color: var(--muted); }
+    .spec-value { color: #fff; font-weight: 600; font-family: 'Courier New', monospace; }
+    .chip-price { border-top: 1px solid var(--border); padding-top: 16px; }
+    .price { font-size: 26px; font-weight: 900; color: #fff; }
+    .price-note { font-size: 12px; color: var(--muted); font-weight: 400; }
+    .price-per { font-size: 14px; color: var(--muted); font-weight: 500; }
+    .chip-cta { margin-top: 14px; width: 100%; justify-content: center; }
+
+    /* Comparison table */
+    .comparison { margin: 0 28px 56px; }
+    .comparison h2 { font-size: 24px; font-weight: 800; color: #fff; margin-bottom: 20px; }
+    .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; background: var(--card); }
+    th { padding: 14px 18px; text-align: left; font-size: 12px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+      border-bottom: 1px solid var(--border); background: rgba(255,255,255,0.02); }
+    td { padding: 13px 18px; font-size: 14px; color: var(--muted); border-bottom: 1px solid rgba(255,255,255,0.03); }
+    tr:last-child td { border-bottom: none; }
+    td:first-child { color: #fff; font-weight: 600; }
+    td.check { color: var(--accent); font-size: 16px; }
+    td.cross { color: var(--muted); opacity: 0.4; font-size: 16px; }
+    td.price-col { font-weight: 800; color: #fff; }
+
+    /* Add-ons */
+    .addons { margin: 0 28px 56px; }
+    .addons h2 { font-size: 24px; font-weight: 800; color: #fff; margin-bottom: 20px; }
+    .addon-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .addon { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+    .addon h4 { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+    .addon p { font-size: 13px; color: var(--muted); line-height: 1.5; margin-bottom: 10px; }
+    .addon-price { font-size: 16px; font-weight: 800; color: var(--accent); }
+
+    /* Bulk CTA */
+    .bulk-cta { margin: 0 28px 56px; background: linear-gradient(135deg, rgba(20,225,216,0.08), rgba(58,211,255,0.05));
+      border: 1px solid rgba(20,225,216,0.2); border-radius: 16px; padding: 36px; text-align: center; }
+    .bulk-cta h2 { font-size: 24px; font-weight: 900; color: #fff; margin-bottom: 10px; }
+    .bulk-cta p { color: var(--muted); font-size: 15px; margin-bottom: 20px; max-width: 480px; margin-left: auto; margin-right: auto; }
+
+    footer { margin: 0 28px 28px; padding: 22px 0; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 13px; }
+    footer a { color: var(--muted); }
+    footer a:hover { color: var(--accent); }
+
+    @media (max-width: 768px) {
+      nav { display: none; }
+      .page-hero h1 { font-size: 26px; }
+      .container { padding: 18px; }
+      .chip-grid { margin: 0 0 36px; }
+      .comparison { margin: 0 0 36px; }
+      .addons { margin: 0 0 36px; }
+      .bulk-cta { margin: 0 0 36px; }
+      footer { flex-direction: column; gap: 12px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <div class="brand">
+    <div class="logo-wrap">
+      <img src="neurocards-logo.png" alt="NeuroCards" onerror="this.style.display='none'" />
+      <svg width="36" height="36" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" style="display:block">
+        <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#14e1d8"/><stop offset="1" stop-color="#3ad3ff"/></linearGradient></defs>
+        <rect width="64" height="64" rx="10" fill="#051422"/>
+        <g transform="translate(8,8)" stroke="url(#g)" stroke-width="2" fill="none">
+          <path d="M6 36c6-2 8-14 20-14 12 0 14 12 20 14" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M12 10c6-6 18-6 24 0" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </svg>
+    </div>
+    <div>
+      <div class="brand-name">NeuroCards</div>
+      <div class="brand-tag">NFC Solutions • Nigeria</div>
+    </div>
+  </div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="neurospark_products.html" class="active">Products</a>
+    <a href="neurospark_order.html">Order</a>
+    <a href="neurospark_client_form.html">Quote</a>
+  </nav>
+  <a href="neurospark_client_form.html" class="btn btn-primary">Get a Quote →</a>
+</header>
+
+<!-- Hero -->
+<section class="page-hero">
+  <h1>NFC chips for every use case</h1>
+  <p>From lightweight NTAG213 stickers to secure DESFire badges — all encoded, tested, and delivered across Nigeria.</p>
+</section>
+
+<!-- Chip cards -->
+<div class="chip-grid">
+
+  <!-- NTAG213 -->
+  <div class="chip-card">
+    <div class="chip-icon">💳</div>
+    <div class="chip-name">Business Tap-NFC</div>
+    <div class="chip-model">NTAG213 | 144 bytes</div>
+    <div class="chip-desc">Ideal for digital business cards, promo campaigns, and vCard sharing. Thin, printable PVC cards with full-colour artwork.</div>
+    <div class="chip-specs">
+      <div class="spec"><span class="spec-label">Memory</span><span class="spec-value">144 bytes</span></div>
+      <div class="spec"><span class="spec-label">Read range</span><span class="spec-value">Up to 5 cm</span></div>
+      <div class="spec"><span class="spec-label">Write cycles</span><span class="spec-value">100,000</span></div>
+      <div class="spec"><span class="spec-label">Chips supported</span><span class="spec-value">iPhone + Android</span></div>
+      <div class="spec"><span class="spec-label">Custom encoding</span><span class="spec-value">✓ URL + vCard</span></div>
+      <div class="spec"><span class="spec-label">UID mapping</span><span class="spec-value">CSV included</span></div>
+    </div>
+    <div class="chip-price">
+      <div class="price">₦3,500 <span class="price-per">/ card</span></div>
+      <div class="price-note">Min. order 50 cards. Full-colour PVC, encoded, tested.</div>
+      <a href="neurospark_client_form.html" class="btn btn-primary chip-cta">Request Quote</a>
+    </div>
+  </div>
+
+  <!-- NTAG215 -->
+  <div class="chip-card featured">
+    <div class="chip-icon">🏷️</div>
+    <div class="chip-name">Premium Loyalty</div>
+    <div class="chip-model">NTAG215 | 504 bytes</div>
+    <div class="chip-desc">Loyalty programs, membership IDs, loyalty stamps, event badges. More memory for richer payloads, custom pages, and counters.</div>
+    <div class="chip-specs">
+      <div class="spec"><span class="spec-label">Memory</span><span class="spec-value">504 bytes</span></div>
+      <div class="spec"><span class="spec-label">Read range</span><span class="spec-value">Up to 5 cm</span></div>
+      <div class="spec"><span class="spec-label">Write cycles</span><span class="spec-value">100,000</span></div>
+      <div class="spec"><span class="spec-label">Custom pages</span><span class="spec-value">✓ 16 pages</span></div>
+      <div class="spec"><span class="spec-label">Counter feature</span><span class="spec-value">✓ Built-in</span></div>
+      <div class="spec"><span class="spec-label">UID mapping</span><span class="spec-value">CSV included</span></div>
+    </div>
+    <div class="chip-price">
+      <div class="price">₦4,800 <span class="price-per">/ card</span></div>
+      <div class="price-note">Min. order 50 cards. Encoded, UID logged, tested on real devices.</div>
+      <a href="neurospark_client_form.html" class="btn btn-primary chip-cta">Request Quote</a>
+    </div>
+  </div>
+
+  <!-- NTAG216 -->
+  <div class="chip-card">
+    <div class="chip-icon">🔐</div>
+    <div class="chip-name">Secure Badge</div>
+    <div class="chip-model">NTAG216 | 888 bytes</div>
+    <div class="chip-desc">Larger memory for corporate access, secure login tokens, and high-security applications. Optional DESFire for AES encryption.</div>
+    <div class="chip-specs">
+      <div class="spec"><span class="spec-label">Memory</span><span class="spec-value">888 bytes</span></div>
+      <div class="spec"><span class="spec-label">Read range</span><span class="spec-value">Up to 5 cm</span></div>
+      <div class="spec"><span class="spec-label">Password protect</span><span class="spec-value">✓ Configurable</span></div>
+      <div class="spec"><span class="spec-label">DESFire option</span><span class="spec-value">Available</span></div>
+      <div class="spec"><span class="spec-label">Integration</span><span class="spec-value">Custom Q&A</span></div>
+      <div class="spec"><span class="spec-label">UID mapping</span><span class="spec-value">CSV + API</span></div>
+    </div>
+    <div class="chip-price">
+      <div class="price">₦7,500 <span class="price-per">/ card</span></div>
+      <div class="price-note">Min. order 20 cards. Secure integration support available.</div>
+      <a href="neurospark_client_form.html" class="btn btn-primary chip-cta">Request Quote</a>
+    </div>
+  </div>
+
+</div>
+
+<!-- Comparison table -->
+<div class="comparison">
+  <h2>Compare chip specifications</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th>NTAG213 Business</th>
+          <th>NTAG215 Loyalty</th>
+          <th>NTAG216 / DESFire</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>User memory</td><td>144 bytes</td><td>504 bytes</td><td>888 bytes / 4 KB</td>
+        </tr>
+        <tr>
+          <td>Max URL length</td><td>~132 chars</td><td>~472 chars</td><td>~838 chars</td>
+        </tr>
+        <tr>
+          <td>iPhone compatible</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td>
+        </tr>
+        <tr>
+          <td>Android compatible</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td>
+        </tr>
+        <tr>
+          <td>Custom artwork</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td>
+        </tr>
+        <tr>
+          <td>Bulk encoding</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td>
+        </tr>
+        <tr>
+          <td>UID CSV export</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td>
+        </tr>
+        <tr>
+          <td>Counter / stamps</td><td class="cross">—</td><td class="check">✓</td><td class="check">✓</td>
+        </tr>
+        <tr>
+          <td>Password protection</td><td class="cross">—</td><td class="cross">—</td><td class="check">✓</td>
+        </tr>
+        <tr>
+          <td>DESFire / AES</td><td class="cross">—</td><td class="cross">—</td><td class="check">✓</td>
+        </tr>
+        <tr>
+          <td>Price per card</td><td class="price-col">₦3,500</td><td class="price-col">₦4,800</td><td class="price-col">₦7,500</td>
+        </tr>
+        <tr>
+          <td>Min. order</td><td>50 units</td><td>50 units</td><td>20 units</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Add-ons -->
+<div class="addons">
+  <h2>Add-on services</h2>
+  <div class="addon-grid">
+    <div class="addon">
+      <h4>🎨 Custom Artwork Design</h4>
+      <p>We design your card artwork — logo placement, colours, QR code integration.</p>
+      <div class="addon-price">From ₦15,000</div>
+    </div>
+    <div class="addon">
+      <h4>📋 UID Mapping & CSV</h4>
+      <p>Unique URL or vCard per card with full UID spreadsheet for your CRM.</p>
+      <div class="addon-price">Included</div>
+    </div>
+    <div class="addon">
+      <h4>🧪 Device Testing</h4>
+      <p>We test 5% of every batch on iPhone and Android before shipping.</p>
+      <div class="addon-price">Included</div>
+    </div>
+    <div class="addon">
+      <h4>🔌 API Integration</h4>
+      <p>Connect card taps to your CRM, Google Sheets, or Zapier/Make automations.</p>
+      <div class="addon-price">From ₦50,000</div>
+    </div>
+    <div class="addon">
+      <h4>📦 Branded Packaging</h4>
+      <p>Custom sleeves, mailers, or boxes with your branding for gifting or events.</p>
+      <div class="addon-price">From ₦8,000</div>
+    </div>
+    <div class="addon">
+      <h4>🚀 Rush Production</h4>
+      <p>3–5 business day turnaround for urgent orders (surcharge applies).</p>
+      <div class="addon-price">+30%</div>
+    </div>
+  </div>
+</div>
+
+<!-- Bulk CTA -->
+<div class="bulk-cta">
+  <h2>Need 500+ cards?</h2>
+  <p>Volume discounts available. We'll also create a custom encoding plan, UID mapping strategy, and integration roadmap for your project.</p>
+  <a href="neurospark_client_form.html" class="btn btn-primary">Get a Bulk Quote →</a>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div>© 2025 NeuroCards · Made with care in Nigeria</div>
+  <div style="display:flex;gap:18px;">
+    <a href="index.html">Home</a>
+    <a href="neurospark_products.html">Products</a>
+    <a href="neurospark_client_form.html">Quote</a>
+  </div>
+</footer>
+
+</body>
+</html>

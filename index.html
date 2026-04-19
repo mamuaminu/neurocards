@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NeuroCards — Tap. Connect. Simplify.</title>
+  <meta name="description" content="NeuroCards — Smart NFC business cards, loyalty tags and secure badges. Tap to share."/>
+  <style>
+    :root{
+      --bg:#071124; --card:#0b1a2b; --accent:#14e1d8; --muted:#9fb0c2; --glass:rgba(255,255,255,0.04);
+      --radius:12px; --maxw:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Roboto,Helvetica,Arial;color:#e8f0f6;background:linear-gradient(180deg,var(--bg),#02060a);-webkit-font-smoothing:antialiased}
+    a{color:var(--accent);text-decoration:none}
+    .container{max-width:var(--maxw);margin:28px auto;padding:28px}
+    header{display:flex;align-items:center;gap:16px;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:14px}
+    .logo{width:72px;height:72px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#062739,#08314a)}
+    .logo img{max-width:68px;max-height:68px;display:block}
+    .title{font-weight:700;font-size:20px;color:#fff}
+    nav{display:flex;gap:14px;align-items:center}
+    nav a{padding:8px 12px;border-radius:10px;font-weight:600;color:var(--muted);background:transparent}
+    nav a:hover{background:var(--glass);color:#fff}
+    .hero{display:grid;grid-template-columns:1fr 380px;gap:28px;margin-top:26px;align-items:center}
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:26px;border-radius:16px;box-shadow:0 8px 40px rgba(7,17,36,0.6);}
+    .h1{font-size:32px;line-height:1.02;margin:0 0 12px;color:#fff}
+    .h2{color:var(--muted);margin:0 0 18px}
+    .cta{display:flex;gap:12px}
+    .btn{background:var(--accent);color:#02121a;padding:12px 16px;border-radius:10px;font-weight:700}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);font-weight:600}
+    .features{display:flex;gap:12px;margin-top:18px}
+    .feature{background:rgba(255,255,255,0.02);padding:12px;border-radius:10px;flex:1;color:var(--muted);font-size:14px}
+    .sidebar{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:12px}
+    .products{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+    .product{background:rgba(255,255,255,0.02);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .product h3{margin:0 0 8px;color:#fff}
+    .how{display:flex;gap:12px;margin-top:22px}
+    .step{flex:1;padding:14px;border-radius:12px;background:rgba(255,255,255,0.01);text-align:center;color:var(--muted)}
+    .faq{margin-top:26px}
+    details{background:rgba(255,255,255,0.01);padding:12px;border-radius:8px;margin-bottom:8px;border:1px solid rgba(255,255,255,0.02)}
+    footer{margin-top:36px;padding:22px 0;color:var(--muted);text-align:center;font-size:14px}
+  footer a{color:var(--muted);text-decoration:none}
+    /* Responsive */
+    @media(max-width:980px){.hero{grid-template-columns:1fr;}.products{grid-template-columns:1fr}.logo{width:56px;height:56px}.container{padding:18px}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">
+          <!-- Place your uploaded raster logo in same folder named "neurocards-logo.png" for this to show. -->
+          <img src="neurocards-logo.png" alt="NeuroCards logo" onerror="this.style.display='none'"/>
+          <!-- Inline SVG fallback (keeps look if raster not present) -->
+          <svg width="56" height="56" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" style="display:block">
+            <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#14e1d8"/><stop offset="1" stop-color="#3ad3ff"/></linearGradient></defs>
+            <rect width="64" height="64" rx="10" fill="#051422"/>
+            <g transform="translate(8,8)" stroke="url(#g)" stroke-width="2" fill="none">
+              <path d="M6 36c6-2 8-14 20-14 12 0 14 12 20 14" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M12 10c6-6 18-6 24 0" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </svg>
+        </div>
+        <div>
+          <div class="title">NeuroCards</div>
+          <div class="muted" style="color:var(--muted);font-size:13px">Tap. Connect. Simplify.</div>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#products">Products</a>
+        <a href="#howto">How to Apply</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact Us</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-card">
+        <h1 class="h1">Smart NFC cards that make connections effortless.</h1>
+        <p class="h2">Digital business cards, loyalty, and secure badges — designed and encoded in Nigeria. Tap to share links, profiles, and access.</p>
+        <div class="cta">
+          <a class="btn" href="#products">View Products</a>
+          <a class="btn ghost" href="#contact">Contact Us</a>
+        </div>
+        <div class="features">
+          <div class="feature"><strong style="color:#fff">Fast</strong><div>Encode in bulk or one-off using our tools.</div></div>
+          <div class="feature"><strong style="color:#fff">Reliable</strong><div>Tested on iPhone & Android devices.</div></div>
+          <div class="feature"><strong style="color:#fff">Secure</strong><div>Options for secure DESFire badges & access keys.</div></div>
+        </div>
+      </div>
+
+      <aside class="sidebar">
+        <h3 style="margin-top:0;color:#fff">Get started</h3>
+        <p class="muted">Request a sample or bulk quote. We test cards on devices and provide UID mapping.</p>
+        <p style="margin-top:12px"><a class="btn" href="neurospark_client_form.html">Request a Quote</a></p>
+        <div style="margin-top:14px">
+          <strong style="color:#fff">Quick contact</strong>
+          <p class="muted">WhatsApp: <a href="#" style="color:var(--muted)">[add number]</a></p>
+          <p class="muted">Email: <a href="index.html#contact" style="color:var(--muted)">[add email]</a></p>
+        </div>
+      </aside>
+    </section>
+
+    <section id="products" class="products">
+      <div class="product">
+        <h3>Business Tap-NFC — NTAG213</h3>
+        <p class="muted">Perfect for digital business cards & promos. 144 bytes memory — stores URLs and vCards.</p>
+        <p style="margin-top:12px"><strong style="color:#fff">From ₦3,500 / card</strong></p>
+      </div>
+      <div class="product">
+        <h3>Premium Loyalty — NTAG215</h3>
+        <p class="muted">Loyalty programs, member IDs, and richer payloads with ~504 bytes.</p>
+        <p style="margin-top:12px"><strong style="color:#fff">From ₦4,800 / card</strong></p>
+      </div>
+      <div class="product">
+        <h3>Secure Badge — NTAG216 / DESFire</h3>
+        <p class="muted">Corporate access and secure applications. Quotation based on chip & integration.</p>
+        <p style="margin-top:12px"><strong style="color:#fff">Price on request</strong></p>
+      </div>
+    </section>
+
+    <section id="howto" class="how">
+      <div class="step">
+        <h4 style="color:#fff">1 — Choose</h4>
+        <p class="muted">Pick Business, Loyalty, or Secure badges.</p>
+      </div>
+      <div class="step">
+        <h4 style="color:#fff">2 — Provide artwork & CSV</h4>
+        <p class="muted">Upload vector artwork & CSV for encoding.</p>
+      </div>
+      <div class="step">
+        <h4 style="color:#fff">3 — QA & Delivery</h4>
+        <p class="muted">We test 5% of batch and deliver nationwide.</p>
+      </div>
+    </section>
+
+    <section id="faq" class="faq">
+      <h2 style="color:#fff">FAQ</h2>
+      <details><summary style="font-weight:700">Will NeuroCards work on iPhone and Android?</summary><p class="muted">Yes — NTAG tags are readable by modern iPhones and Android phones. We test across devices.</p></details>
+      <details><summary style="font-weight:700">Can you encode unique URLs per card?</summary><p class="muted">Yes — provide CSV and we perform bulk encoding and return UID mapping.</p></details>
+      <details><summary style="font-weight:700">Do you offer secure access badges?</summary><p class="muted">Yes — we support DESFire and secure key management for corporate systems. Hardware integration details required.</p></details>
+    </section>
+
+    <section id="contact" style="margin-top:18px">
+      <h2 style="color:#fff">Contact Us</h2>
+      <p class="muted">Fill the form below or email/WhatsApp us. (placeholders left blank)</p>
+      <form name="inquiry" method="POST" action="/">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <input name="name" placeholder="Your name" style="padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:#fff"/>
+          <input name="company" placeholder="Company (optional)" style="padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:#fff"/>
+          <input name="email" placeholder="Email" style="padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:#fff"/>
+          <input name="phone" placeholder="Phone / WhatsApp" style="padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:#fff"/>
+        </div>
+        <textarea name="message" placeholder="Tell us about your project" style="width:100%;margin-top:12px;padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:#fff"></textarea>
+        <div style="margin-top:12px">
+          <input type="hidden" name="form-name" value="neuro_inquiry">
+          <button class="btn" type="submit" style="background:#14e1d8;color:#02121a;padding:10px 14px;border-radius:8px;border:none">Send Inquiry</button>
+          <button class="btn ghost" type="reset" style="margin-left:8px;background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <footer>
+      © NeuroCards • Made with care in Nigeria • <span style="color:var(--muted)">Add WhatsApp / Email in header</span>
+    </footer>
+  </div>
+
+  <script>
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{ a.addEventListener('click', function(e){ e.preventDefault(); document.querySelector(this.getAttribute('href')).scrollIntoView({behavior:'smooth'}); }); });
+  </script>
+</body>
+</html>

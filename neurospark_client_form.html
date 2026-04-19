@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NeuroCards — Request a Quote</title>
+  <meta name="description" content="Request a custom NFC card quote. We respond within 24 hours."/>
+  <style>
+    :root {
+      --bg: #071124; --card: #0b1a2b; --accent: #14e1d8; --muted: #9fb0c2;
+      --border: rgba(255,255,255,0.06); --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+      color: #e8f0f6; background: var(--bg); -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent); text-decoration: none; }
+    .container { max-width: 720px; margin: 0 auto; padding: 28px; }
+
+    header { display: flex; align-items: center; justify-content: space-between; padding: 0 28px; height: 72px;
+      background: rgba(7,17,36,0.8); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 100; margin-bottom: 40px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo-wrap { width: 42px; height: 42px; border-radius: 8px; background: #051422;
+      display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .logo-wrap img { max-width: 38px; max-height: 38px; display: block; }
+    .brand-name { font-weight: 700; font-size: 16px; color: #fff; }
+    nav a { color: var(--muted); font-weight: 600; font-size: 14px; padding: 6px 10px; border-radius: 6px; }
+    nav a:hover { color: #fff; }
+
+    .form-header { text-align: center; margin-bottom: 36px; }
+    .form-header h1 { font-size: 30px; font-weight: 900; letter-spacing: -0.03em; color: #fff; margin-bottom: 8px; }
+    .form-header p { color: var(--muted); font-size: 15px; line-height: 1.6; }
+    .form-header .note { display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(20,225,216,0.08); border: 1px solid rgba(20,225,216,0.2);
+      border-radius: 8px; padding: 8px 14px; font-size: 13px; color: var(--accent);
+      margin-top: 12px; }
+
+    .form-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 32px; }
+
+    .form-section { margin-bottom: 28px; }
+    .form-section:last-of-type { margin-bottom: 0; }
+    .section-title { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 16px; }
+
+    .field { margin-bottom: 16px; }
+    label { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+    label .req { color: var(--accent); margin-left: 2px; }
+    input, select, textarea {
+      width: 100%; padding: 11px 14px; border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.03);
+      color: #fff; font-size: 14px; font-family: inherit;
+      transition: border-color 0.2s, box-shadow 0.2s; outline: none;
+    }
+    input::placeholder, textarea::placeholder { color: rgba(159,176,194,0.5); }
+    input:focus, select:focus, textarea:focus {
+      border-color: rgba(20,225,216,0.5);
+      box-shadow: 0 0 0 3px rgba(20,225,216,0.08);
+    }
+    select option { background: #0f1a2b; color: #fff; }
+    textarea { resize: vertical; min-height: 90px; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    .chip-option { display: flex; align-items: flex-start; gap: 12px;
+      padding: 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.06);
+      cursor: pointer; transition: all 0.2s; margin-bottom: 8px; }
+    .chip-option:hover { border-color: rgba(20,225,216,0.3); background: rgba(20,225,216,0.03); }
+    .chip-option input[type="radio"] { margin-top: 3px; accent-color: var(--accent); flex-shrink: 0; }
+    .chip-option .chip-label { font-size: 14px; font-weight: 600; color: #fff; }
+    .chip-option .chip-detail { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .chip-option .chip-price { font-size: 13px; font-weight: 700; color: var(--accent); margin-left: auto; flex-shrink: 0; }
+
+    .qty-range { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+    .qty-range input[type="range"] { flex: 1; accent-color: var(--accent); }
+    .qty-display { min-width: 60px; text-align: right; font-size: 18px; font-weight: 800; color: #fff; }
+
+    .checkbox-field { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; cursor: pointer; }
+    .checkbox-field input[type="checkbox"] { margin-top: 2px; accent-color: var(--accent); flex-shrink: 0; }
+    .checkbox-field span { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+    .submit-row { margin-top: 28px; display: flex; gap: 12px; align-items: center; }
+    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 12px 20px;
+      border-radius: 8px; font-weight: 700; font-size: 14px; cursor: pointer; border: none;
+      transition: all 0.2s; font-family: inherit; }
+    .btn-primary { background: var(--accent); color: #02121a; }
+    .btn-primary:hover { background: #1af0ea; transform: translateY(-1px);
+      box-shadow: 0 4px 20px rgba(20,225,216,0.3); }
+    .btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--muted); }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    .success-msg { display: none; text-align: center; padding: 40px; }
+    .success-msg .icon { font-size: 3rem; margin-bottom: 16px; }
+    .success-msg h2 { font-size: 22px; color: #fff; margin-bottom: 10px; }
+    .success-msg p { color: var(--muted); font-size: 15px; line-height: 1.6; }
+
+    .footer { text-align: center; margin-top: 32px; padding-bottom: 28px;
+      color: var(--muted); font-size: 13px; }
+    .footer a { color: var(--muted); }
+    .footer a:hover { color: var(--accent); }
+
+    @media (max-width: 600px) {
+      .row { grid-template-columns: 1fr; }
+      .form-card { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <div class="brand">
+    <div class="logo-wrap">
+      <img src="neurocards-logo.png" alt="NeuroCards" onerror="this.style.display='none'" />
+      <svg width="28" height="28" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" style="display:block">
+        <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#14e1d8"/><stop offset="1" stop-color="#3ad3ff"/></linearGradient></defs>
+        <rect width="64" height="64" rx="10" fill="#051422"/>
+        <g transform="translate(8,8)" stroke="url(#g)" stroke-width="2" fill="none">
+          <path d="M6 36c6-2 8-14 20-14 12 0 14 12 20 14" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M12 10c6-6 18-6 24 0" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </svg>
+    </div>
+    <div class="brand-name">NeuroCards</div>
+  </div>
+  <nav>
+    <a href="index.html">← Back to site</a>
+  </nav>
+</header>
+
+<div class="container">
+
+  <div class="form-header">
+    <h1>Request a Quote</h1>
+    <p>Tell us about your project and we'll get back to you within 24 hours with a tailored proposal.</p>
+    <div class="note">📧 Responses sent to your email · No payment required to quote</div>
+  </div>
+
+  <div class="form-card">
+    <form id="quoteForm" novalidate>
+
+      <!-- Contact info -->
+      <div class="form-section">
+        <div class="section-title">Your details</div>
+        <div class="row">
+          <div class="field">
+            <label>Full name <span class="req">*</span></label>
+            <input type="text" name="name" placeholder="Chinedu Okafor" required />
+          </div>
+          <div class="field">
+            <label>Company / Organisation</label>
+            <input type="text" name="company" placeholder="Acme Nigeria Ltd." />
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label>Email address <span class="req">*</span></label>
+            <input type="email" name="email" placeholder="chinedu@acme.com" required />
+          </div>
+          <div class="field">
+            <label>Phone / WhatsApp</label>
+            <input type="tel" name="phone" placeholder="+234 800 000 0000" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Card type -->
+      <div class="form-section">
+        <div class="section-title">Card type</div>
+
+        <label class="chip-option">
+          <input type="radio" name="card_type" value="ntag213" checked />
+          <div>
+            <div class="chip-label">Business Tap-NFC (NTAG213)</div>
+            <div class="chip-detail">144 bytes · Digital business cards, promos, vCards</div>
+          </div>
+          <div class="chip-price">₦3,500/card</div>
+        </label>
+
+        <label class="chip-option">
+          <input type="radio" name="card_type" value="ntag215" />
+          <div>
+            <div class="chip-label">Premium Loyalty (NTAG215)</div>
+            <div class="chip-detail">504 bytes · Loyalty programs, membership, event badges</div>
+          </div>
+          <div class="chip-price">₦4,800/card</div>
+        </label>
+
+        <label class="chip-option">
+          <input type="radio" name="card_type" value="ntag216" />
+          <div>
+            <div class="chip-label">Secure Badge (NTAG216 / DESFire)</div>
+            <div class="chip-detail">888 bytes · Corporate access, secure login, AES encryption</div>
+          </div>
+          <div class="chip-price">₦7,500/card</div>
+        </label>
+
+        <label class="chip-option">
+          <input type="radio" name="card_type" value="not_sure" />
+          <div>
+            <div class="chip-label">Not sure — need advice</div>
+            <div class="chip-detail">Tell us your use case and we'll recommend the right chip</div>
+          </div>
+          <div class="chip-price">Free consultation</div>
+        </label>
+      </div>
+
+      <!-- Quantity -->
+      <div class="form-section">
+        <div class="section-title">Quantity</div>
+        <div class="row">
+          <div class="field">
+            <label>Number of cards <span class="req">*</span></label>
+            <input type="number" name="quantity" id="qtyInput" min="20" max="50000" value="100" required />
+          </div>
+          <div class="field">
+            <label>Min. order notice</label>
+            <div style="padding:11px 0;color:var(--muted);font-size:13px;" id="minOrderNotice">
+              Min. 50 cards for NTAG213/215. Min. 20 for NTAG216.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Use case -->
+      <div class="form-section">
+        <div class="section-title">Use case</div>
+        <div class="field">
+          <label>What are you using the cards for? <span class="req">*</span></label>
+          <textarea name="use_case" placeholder="e.g. Digital business cards for our sales team of 40. Each card should link to a personal profile page with contact details and LinkedIn..." required></textarea>
+        </div>
+        <div class="field">
+          <label>What should each card link to? <span class="req">*</span></label>
+          <input type="text" name="link_target" placeholder="e.g. Unique URL per card pointing to a personal profile or landing page" required />
+        </div>
+      </div>
+
+      <!-- Add-ons -->
+      <div class="form-section">
+        <div class="section-title">Add-on services</div>
+        <label class="checkbox-field">
+          <input type="checkbox" name="addons" value="artwork" />
+          <span><strong style="color:#fff">Custom artwork design</strong> — We design the card look and feel (₦15,000+)</span>
+        </label>
+        <label class="checkbox-field">
+          <input type="checkbox" name="addons" value="bulk_encoding" />
+          <span><strong style="color:#fff">Bulk unique encoding</strong> — Different URL/vCard per card with CSV UID map (included)</span>
+        </label>
+        <label class="checkbox-field">
+          <input type="checkbox" name="addons" value="api_integration" />
+          <span><strong style="color:#fff">API / CRM integration</strong> — Connect tap events to your system (₦50,000+)</span>
+        </label>
+        <label class="checkbox-field">
+          <input type="checkbox" name="addons" value="packaging" />
+          <span><strong style="color:#fff">Branded packaging</strong> — Custom sleeves or boxes for gifting (₦8,000+)</span>
+        </label>
+        <label class="checkbox-field">
+          <input type="checkbox" name="addons" value="rush" />
+          <span><strong style="color:#fff">Rush production</strong> — 3–5 day turnaround (+30%)</span>
+        </label>
+      </div>
+
+      <!-- Delivery -->
+      <div class="form-section">
+        <div class="section-title">Delivery</div>
+        <div class="field">
+          <label>Delivery location</label>
+          <select name="delivery">
+            <option value="lagos">Lagos, Nigeria</option>
+            <option value="abuja">Abuja (FCT), Nigeria</option>
+            <option value="portharcourt">Port Harcourt, Nigeria</option>
+            <option value="other_ng">Other city in Nigeria</option>
+            <option value="international">Outside Nigeria</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Preferred delivery date</label>
+          <input type="date" name="delivery_date" />
+        </div>
+      </div>
+
+      <!-- Submit -->
+      <div class="submit-row">
+        <button type="submit" class="btn btn-primary" id="submitBtn">Send Quote Request →</button>
+        <button type="reset" class="btn btn-ghost">Clear form</button>
+      </div>
+
+    </form>
+
+    <!-- Success state -->
+    <div class="success-msg" id="successMsg">
+      <div class="icon">✅</div>
+      <h2>Quote request sent!</h2>
+      <p>We've received your inquiry and will get back to you within 24 hours<br />via the email you provided.</p>
+      <p style="margin-top:16px;font-size:13px;color:var(--muted);">In a hurry? Reach us directly on WhatsApp.</p>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    Questions? <a href="index.html#contact">Contact us</a> · NeuroCards © 2025 · Made in Nigeria
+  </div>
+
+</div>
+
+<script>
+  // Live min-order notice
+  document.querySelectorAll('input[name="card_type"]').forEach(r => {
+    r.addEventListener('change', updateNotice);
+  });
+  function updateNotice() {
+    const notices = {
+      ntag213: 'Min. 50 cards for Business Tap-NFC.',
+      ntag215: 'Min. 50 cards for Premium Loyalty.',
+      ntag216: 'Min. 20 cards for Secure Badge.',
+      not_sure: 'No minimum — we can advise on the right quantity.'
+    };
+    const selected = document.querySelector('input[name="card_type"]:checked').value;
+    document.getElementById('minOrderNotice').textContent = notices[selected] || '';
+  }
+
+  // Form submission (frontend only — no backend)
+  document.getElementById('quoteForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const btn = document.getElementById('submitBtn');
+    btn.textContent = 'Sending...';
+    btn.disabled = true;
+
+    // Collect data
+    const formData = new FormData(this);
+    const data = Object.fromEntries(formData.entries());
+    data.addons = formData.getAll('addons');
+
+    // Simulate async send
+    setTimeout(() => {
+      // In production: send to Formspree / EmailJS / custom API
+      console.log('Quote request:', JSON.stringify(data, null, 2));
+      document.getElementById('quoteForm').style.display = 'none';
+      document.getElementById('successMsg').style.display = 'block';
+    }, 1200);
+  });
+</script>
+
+</body>
+</html>

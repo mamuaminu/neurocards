@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NeuroCards — Order Checklist</title>
+  <style>
+    :root { --bg: #071124; --card: #0b1a2b; --accent: #14e1d8; --muted: #9fb0c2;
+      --border: rgba(255,255,255,0.06); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+      color: #e8f0f6; background: var(--bg); -webkit-font-smoothing: antialiased; min-height: 100%; }
+    a { color: var(--accent); text-decoration: none; }
+    .container { max-width: 860px; margin: 0 auto; padding: 28px; }
+
+    header { display: flex; align-items: center; justify-content: space-between; padding: 0 28px; height: 72px;
+      background: rgba(7,17,36,0.8); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 100; margin-bottom: 40px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo-wrap { width: 42px; height: 42px; border-radius: 8px; background: #051422;
+      display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .logo-wrap img { max-width: 38px; max-height: 38px; display: block; }
+    .brand-name { font-weight: 700; font-size: 16px; color: #fff; }
+    nav a { color: var(--muted); font-weight: 600; font-size: 14px; padding: 6px 10px; border-radius: 6px; }
+    nav a:hover { color: #fff; }
+
+    h1 { font-size: 28px; font-weight: 900; letter-spacing: -0.03em; color: #fff; margin-bottom: 6px; }
+    .subtitle { color: var(--muted); font-size: 15px; margin-bottom: 36px; line-height: 1.6; }
+
+    .checklist { display: flex; flex-direction: column; gap: 12px; }
+
+    .checklist-item {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 20px 22px;
+      display: flex; gap: 16px; align-items: flex-start;
+      transition: border-color 0.2s;
+    }
+    .checklist-item.done { border-color: rgba(20,225,216,0.3); opacity: 0.7; }
+    .step-num {
+      min-width: 36px; height: 36px; border-radius: 8px;
+      background: rgba(20,225,216,0.1); border: 1px solid rgba(20,225,216,0.2);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 14px; color: var(--accent); flex-shrink: 0;
+    }
+    .checklist-item.done .step-num { background: rgba(20,225,216,0.15); }
+    .item-body { flex: 1; }
+    .item-title { font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+    .item-desc { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 10px; }
+    .item-action { display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(20,225,216,0.08); border: 1px solid rgba(20,225,216,0.2);
+      border-radius: 6px; padding: 6px 12px; font-size: 12px; font-weight: 700;
+      color: var(--accent); cursor: pointer; transition: all 0.2s; }
+    .item-action:hover { background: rgba(20,225,216,0.15); }
+    .item-action.done { background: rgba(20,225,216,0.2); }
+
+    .file-note { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 8px; padding: 10px 14px; font-size: 12px; color: var(--muted);
+      margin-top: 8px; }
+    .file-note code { color: var(--accent); font-family: 'Courier New', monospace; }
+
+    .csv-preview {
+      background: #02060a; border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 8px; padding: 14px; font-family: 'Courier New', monospace;
+      font-size: 12px; line-height: 1.8; overflow-x: auto; margin-top: 10px;
+    }
+    .csv-preview .hdr { color: var(--accent); font-weight: 700; }
+    .csv-preview .row { color: var(--muted); }
+    .csv-preview .cell { margin-right: 16px; display: inline-block; }
+
+    .nav-footer { display: flex; justify-content: space-between; align-items: center;
+      margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--border); }
+    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 11px 18px;
+      border-radius: 8px; font-weight: 700; font-size: 14px; cursor: pointer;
+      border: none; transition: all 0.2s; font-family: inherit; }
+    .btn-primary { background: var(--accent); color: #02121a; }
+    .btn-primary:hover { background: #1af0ea; }
+    .btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--muted); }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    footer { text-align: center; margin: 48px 0 28px; color: var(--muted); font-size: 13px; }
+    footer a { color: var(--muted); }
+    footer a:hover { color: var(--accent); }
+
+    @media (max-width: 600px) { .container { padding: 18px; } }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo-wrap">
+      <img src="neurocards-logo.png" alt="NeuroCards" onerror="this.style.display='none'" />
+      <svg width="28" height="28" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" style="display:block">
+        <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#14e1d8"/><stop offset="1" stop-color="#3ad3ff"/></linearGradient></defs>
+        <rect width="64" height="64" rx="10" fill="#051422"/>
+        <g transform="translate(8,8)" stroke="url(#g)" stroke-width="2" fill="none">
+          <path d="M6 36c6-2 8-14 20-14 12 0 14 12 20 14" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M12 10c6-6 18-6 24 0" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </svg>
+    </div>
+    <div class="brand-name">NeuroCards</div>
+  </div>
+  <nav>
+    <a href="index.html">← Back to site</a>
+  </nav>
+</header>
+
+<div class="container">
+
+  <h1>Order Checklist</h1>
+  <p class="subtitle">Everything you need to prepare before submitting your NFC card order. Follow the steps in order — each one unlocks the next.</p>
+
+  <div class="checklist">
+
+    <!-- Step 1 -->
+    <div class="checklist-item">
+      <div class="step-num">1</div>
+      <div class="item-body">
+        <div class="item-title">Choose your chip type</div>
+        <div class="item-desc">Decide between Business (NTAG213), Loyalty (NTAG215), or Secure Badge (NTAG216). Not sure? We'll advise you.</div>
+        <a href="neurospark_products.html" class="item-action">View chip comparison →</a>
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="checklist-item">
+      <div class="step-num">2</div>
+      <div class="item-body">
+        <div class="item-title">Prepare your artwork</div>
+        <div class="item-desc">Send us vector artwork (AI, EPS, SVG, or high-res PDF) for the card face. We also accept Canva/FIGMA exports. Minimum 300 DPI for print.</div>
+        <div class="file-note">
+          📁 Accepted: <code>.ai</code> <code>.eps</code> <code>.svg</code> <code>.pdf</code> · Min. 300 DPI · CMYK colour<br />
+          💡 We also offer <strong style="color:#fff">custom artwork design</strong> — select it in the quote form.
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="checklist-item">
+      <div class="step-num">3</div>
+      <div class="item-body">
+        <div class="item-title">Prepare your encoding data (CSV)</div>
+        <div class="item-desc">For bulk orders, provide a CSV with one row per card. Each row maps a card UID to the URL or vCard content you want encoded.</div>
+        <div class="csv-preview">
+          <div class="hdr"><span class="cell">uid</span><span class="cell">url_or_vcard</span><span class="cell">label</span></div>
+          <div class="row"><span class="cell">04:A2:B3:...</span><span class="cell">https://mybrand.com/card/chinedu</span><span class="cell">Chinedu Okafor</span></div>
+          <div class="row"><span class="cell">04:B4:C5:...</span><span class="cell">https://mybrand.com/card/adaeze</span><span class="cell">Adaeze Obi</span></div>
+          <div class="row"><span class="cell">04:C5:D6:...</span><span class="cell">BEGIN:VCARD...</span><span class="cell">Emeka Nwosu</span></div>
+        </div>
+        <div class="file-note">
+          📋 CSV columns: <code>uid</code>, <code>url_or_vcard</code>, <code>label</code> (optional)<br />
+          💡 Leave <code>uid</code> blank — we assign and return the full mapping after encoding.
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="checklist-item">
+      <div class="step-num">4</div>
+      <div class="item-body">
+        <div class="item-title">Decide on add-ons</div>
+        <div class="item-desc">Consider artwork design, bulk encoding, API integration, branded packaging, and rush production.</div>
+        <a href="neurospark_products.html#addons" class="item-action">View add-on services →</a>
+      </div>
+    </div>
+
+    <!-- Step 5 -->
+    <div class="checklist-item">
+      <div class="step-num">5</div>
+      <div class="item-body">
+        <div class="item-title">Confirm quantity and timeline</div>
+        <div class="item-desc">Know your minimum order quantity (50 for NTAG213/215, 20 for NTAG216) and your desired delivery date. Standard turnaround is 10–14 business days.</div>
+        <div class="file-note">
+          ⏱ Standard: 10–14 business days · Rush (+30%): 3–5 business days<br />
+          📦 We deliver nationwide across Nigeria. International shipping available.
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 6 -->
+    <div class="checklist-item">
+      <div class="step-num">6</div>
+      <div class="item-body">
+        <div class="item-title">Submit your quote request</div>
+        <div class="item-desc">Fill in the client intake form with your artwork, CSV, add-ons, and delivery details. We'll send a formal quotation within 24 hours.</div>
+        <a href="neurospark_client_form.html" class="item-action">Open quote form →</a>
+      </div>
+    </div>
+
+    <!-- Step 7 -->
+    <div class="checklist-item">
+      <div class="step-num">7</div>
+      <div class="item-body">
+        <div class="item-title">Approve proof & make payment</div>
+        <div class="item-desc">We send a virtual proof for your approval before production. Once approved, a 50% deposit confirms your order. Balance on delivery.</div>
+        <div class="file-note">
+          💳 Payment methods: Bank transfer (Nigerian Naira) · USD wire for international clients<br />
+          📄 Invoice and receipt provided. 50% deposit to start · 50% on delivery.
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="nav-footer">
+    <a href="neurospark_products.html" class="btn btn-ghost">← Back to Products</a>
+    <a href="neurospark_client_form.html" class="btn btn-primary">Start Quote Request →</a>
+  </div>
+
+</div>
+
+<footer>
+  Questions? <a href="index.html#contact">Contact us</a> · NeuroCards © 2025
+</footer>
+
+</body>
+</html>

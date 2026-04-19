@@ -1,0 +1,1 @@
+Drop 'neurocards-logo.png' into this folder to show your logo in the header. To deploy on Netlify, drag-and-drop this folder to Netlify Drop or push to a GitHub repo and enable Pages/Netlify.
